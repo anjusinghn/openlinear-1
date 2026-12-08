@@ -99,7 +99,7 @@ That means the CSS descriptors said "400/500/600/700", while the font files stil
 | Cache clear in start script | start-prod-preview.sh | `rm -rf .next out` before build so CSS changes always take effect |
 | Static metadata normalization | fonts + build-static-fonts.sh | Makes each WOFF2 a distinct non-variable face all the way down |
 | Font regression verifier | scripts/verify-desktop-fonts.js | Fails if axis tables, stale variable names, wrong weights, or dangerous active fallbacks return |
-| Turbopack root pin | desktop-ui/next.config.js | Keeps CSS/font builds rooted in the repo instead of parent `/home/kaizen` lockfiles |
+| Turbopack root pin | desktop-ui/next.config.js | Keeps CSS/font builds rooted in the repo instead of parent `~` lockfiles |
 | Font URL cache busting | globals.css | Forces WebKitGTK to fetch the normalized WOFF2 files instead of reusing stale cache records |
 | Tauri dev URL cache busting | start-prod-preview.sh | Prevents the preview webview from reusing an old cached app shell |
 

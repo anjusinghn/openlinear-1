@@ -48,7 +48,7 @@
 | T38 | 031a3fb | refactor(ui): hex literals → linear-* tokens |
 | T39 | 810710a | docs(landing): remove false claims/fake stats |
 | T40 | 2310987 | fix(landing): footer links + openlinear.tech domain |
-| T41 | 5b6f39b | chore(brand): kaizen403 → openlinear org |
+| T41 | 5b6f39b | chore(brand): previous-owner → openlinear org |
 | T42 | 7add991 | chore(db): seed user kaz → demo |
 | T43 | 4495952 | feat(ui): App Router error/loading/not-found |
 | T44 | 31125ae | feat(ui): EmptyState + skeletons |
@@ -88,7 +88,7 @@ Both trace to existing tasks; no orphan changes.
 - T7: ownership helper landed; auth middleware on tasks/labels/settings/team/inbox/execution.
 - T29: next-themes wired with Light disabled per "Light deferred" guardrail.
 - T36 must-NOT: Geist/Caveat removal verified (cdf49e2 documents, 117d517 executed).
-- T41: kaizen403 → openlinear migration scope-checked across docs/configs.
+- T41: previous-owner → openlinear migration scope-checked across docs/configs.
 
 ### "Must NOT" Guardrails — No Violations Detected
 - No light-theme tokens shipped (T29).

@@ -117,12 +117,12 @@ Finished remaining Phase 1 code on top of the earlier 1.1 / 1.3 / 1.7 work.
 - Hashed two `ol_pat_` values from git history. None were present on the **dev** Neon branch (0 active PATs). Production DB was unreachable with the git-history password (already rejected on `ep-wild-feather` and `ep-muddy-butterfly`).
 - Dev Neon (`ep-lively-tooth-…`): password rotated and verified; 3 `User.accessToken` rows decrypted with the leaked `TOKEN_ENCRYPTION_KEY` and re-encrypted under a new key. New `DATABASE_URL` / `JWT_SECRET` / `TOKEN_ENCRYPTION_KEY` written to gitignored `.env.dev` (0600). Blanked leftover `GITHUB_CLIENT_*` there after the OAuth apps were removed.
 - Removed the published JWT placeholder from `.env.example` and `apps/api/.env.example`. Added `packages/db/scripts/reencrypt-tokens.ts` (`db:reencrypt-tokens`) because `db:encrypt-tokens` only handles plaintext.
-- GitHub secret scanning + push protection are enabled on `kaizen403/openlinear`.
+- GitHub secret scanning + push protection are enabled on `previous-owner/openlinear`.
 - Scrubbed the stale git-history password out of on-disk `.env.prod` (it was already invalid).
 - Confirmed leaked GitHub OAuth secrets are dead (dev app 404, prod leaked secret 401). `/api/auth/github` now returns `GITHUB_OAUTH_DISABLED`. Production boot no longer requires `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`. Login UI GitHub buttons are disabled.
 
 ### What is blocked (needs you in a browser)
-- **Azure CLI session expired** (`AADSTS50132`). Device login is waiting; Microsoft password page is open for `rishivhavle20@outlook.com`. After login I can pull Container App `DATABASE_URL`, confirm PAT rows in prod, rotate prod JWT / enc key, and clear leftover GitHub secrets from the Container App.
+- **Azure CLI session expired** (`AADSTS50132`). Device login is waiting; Microsoft sign-in is waiting for the deployment account. After login I can pull Container App `DATABASE_URL`, confirm PAT rows in prod, rotate prod JWT / enc key, and clear leftover GitHub secrets from the Container App.
 - `api.openlinear.tech` CNAMEs to `openlinear-api.whitesmoke-ccbab1c5.centralindia.azurecontainerapps.io`, which currently has **no A record**. Prod API DNS looks dead independently of this rotation.
 
 ### Files changed
@@ -853,7 +853,7 @@ Implements Phase 0 of `~/Downloads/Open Linear Revamp Plan/03-phases/PHASE-0-sto
 
 ### What was done
 - Fixed `openlinear_bulk_create_plan` MCP tool to auto-resolve or create a team when `teamId` is omitted, preventing bulk task creation failures.
-- Updated MCP docs in `kaizen403/docs` repo to reflect the current 12-tool surface, project-scoped labels, and optional teamId behavior.
+- Updated MCP docs in `previous-owner/docs` repo to reflect the current 12-tool surface, project-scoped labels, and optional teamId behavior.
 - Added MCP integration node to the landing page orbit visual and updated integration description text.
 - Added a direct "MCP docs →" button linking to `https://docs.openlinear.tech/integrations/mcp`.
 - Deployed updated MCP worker to `mcp.openlinear.tech` with auto-team fallback.
@@ -861,7 +861,7 @@ Implements Phase 0 of `~/Downloads/Open Linear Revamp Plan/03-phases/PHASE-0-sto
 ### Files changed
 - `apps/mcp/src/mcp/tools/plan.ts` — auto-team resolution logic
 - `apps/landing/components/integrations-section.tsx` — MCP node, updated text, MCP docs CTA
-- `kaizen403/docs/integrations/mcp.mdx` — updated tool list, auto-team docs, project-scoped labels
+- `previous-owner/docs/integrations/mcp.mdx` — updated tool list, auto-team docs, project-scoped labels
 
 ### Issues encountered
 - PAT smoke-test token invalidated in production DB; needs fresh PAT for live e2e testing.
@@ -905,7 +905,7 @@ Implements Phase 0 of `~/Downloads/Open Linear Revamp Plan/03-phases/PHASE-0-sto
 - Fixed stateless transport in `apps/mcp/src/mcp/transport.ts` (fresh transport per POST, no in-memory sessions)
 - Created `project_teams` table in production Neon (was missing — DB predated Prisma migration system)
 - Full end-to-end smoke test passed: `bulk_create_plan` created project MCPS with 2 phases, 5 tasks in production Neon
-- Wrote 19 Mintlify docs pages and pushed to `kaizen403/docs` repo (commit `b722efb`)
+- Wrote 19 Mintlify docs pages and pushed to `previous-owner/docs` repo (commit `b722efb`)
 - Rotated `DEPLOY_SSH_KEY` GitHub secret (old key no longer works; new key generated at `/tmp/openlinear_deploy`)
 
 ### Files changed
@@ -934,9 +934,9 @@ Implements Phase 0 of `~/Downloads/Open Linear Revamp Plan/03-phases/PHASE-0-sto
   1. Verify `OPENLINEAR_API_URL` in `apps/mcp/wrangler.toml` matches the Azure URL
   2. Run `cd apps/mcp && wrangler deploy` to redeploy Worker
   3. Update `.github/workflows/deploy.yml` for Azure (current workflow is SSH + PM2, VPS-style)
-- Smoke test PAT in production DB: `ol_pat_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx` (userId `8802cd83`, kaizen403)
+- Smoke test PAT in production DB: `ol_pat_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx` (userId `8802cd83`, previous-owner)
 - Test workspace: `workspace-aeb35ae41ef68718e82d59f45ad0c447`
-- Test team: `671dc3cb-c8dc-4922-b355-bc842ed1010b` (kaizen403's Team, key=KT)
+- Test team: `671dc3cb-c8dc-4922-b355-bc842ed1010b` (Example Team, key=KT)
 
 ---
 
@@ -1639,7 +1639,7 @@ AGENTS: Add new entries above this comment. Format:
 - App shell with fixed pill header, sticky sidebar nav (4 sections, 18 routes), footer, prev/next pager, copy-button code blocks, callouts, tool cards.
 - Wrote 19 MCP-only content pages covering: intro, quickstart, authentication (PAT format `ol_pat_<32hex>`, SHA-256 hashing, scopes), client setup for Claude Desktop / OpenCode / Cursor+Continue+custom SDK, full tool reference for the actual 12-tool surface (workspaces / projects / teams / labels / phases / issues / `bulk_create_plan`), and 3 guides (plan-from-prompt, phase-naming, troubleshooting).
 - Updated `apps/landing/components/header.tsx`: replaced `/docs Docs` link with an `MCP` link (both desktop NavLink and mobile MobileNavLink, opens in a new tab) pointing at the new docs site.
-- Deployed `apps/mcp-docs` to Vercel production: `https://mcp-docs-gqyo74qsn-kaizen403s-projects.vercel.app`, aliased to `https://mcp-docs-one.vercel.app`.
+- Deployed `apps/mcp-docs` to Vercel production: `https://mcp-docs-one.vercel.app`.
 - Redeployed `apps/landing` so the new MCP header link is live; aliased to `https://rixie.in`.
 
 ### Files changed
@@ -1974,7 +1974,7 @@ The sidecar was likely not running when login was attempted (single-tenant guard
 **Agent:** Codex
 
 ### What was done
-- Cloned `https://github.com/kaizen403/openlinear.git` into `/Users/sriharsha/Developer/openlinear`.
+- Cloned the upstream OpenLinear repository into `/Users/sriharsha/Developer/openlinear`.
 - Verified the checkout tracks `origin/dev` and the origin URL matches the requested repository.
 
 ### Files changed

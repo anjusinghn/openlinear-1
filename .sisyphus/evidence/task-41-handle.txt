@@ -1,9 +1,9 @@
-T41 — kaizen403 → openlinear org migration
+T41 — previous-owner → openlinear org migration
 ==========================================
 
-Decision applied (per orchestrator default): kaizen403/openlinear → openlinear/openlinear
-NPM scope: @kaizen403/openlinear-cli → @openlinear/cli
-NPM scope (legacy publish script): @kaizen403/openlinear → @openlinear/openlinear
+Decision applied (per orchestrator default): previous-owner/openlinear → openlinear/openlinear
+NPM scope: @previous-owner/openlinear-cli → @openlinear/cli
+NPM scope (legacy publish script): @previous-owner/openlinear → @openlinear/openlinear
 
 Files modified (T41 scope only):
 - README.md (5 sites + npm install line)
@@ -24,10 +24,10 @@ Files modified (T41 scope only):
 - .github/workflows/release.yml (npm scope for publishing)
 
 Verification:
-$ grep -rin "kaizen403" --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.sisyphus .
+$ grep -rin "previous-owner" --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.sisyphus .
 (0 matches)
 
-Remaining `kaizen403` mentions live only in `.sisyphus/{plans,notepads,evidence}/`,
+Remaining `previous-owner` mentions live only in `.sisyphus/{plans,notepads,evidence}/`,
 which document the task itself and are intentionally untouched.
 
 Typecheck: preexisting tsc errors in apps/landing (missing @types/react,

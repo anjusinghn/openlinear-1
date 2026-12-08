@@ -14,7 +14,7 @@ Verification:
 Footer link map:
   Product  → /product, /pricing, /enterprise, /docs
   Company  → /contact
-  Connect  → GitHub (https://github.com/kaizen403/openlinear, placeholder pending T41)
+  Connect  → GitHub (previous upstream repository, placeholder pending T41)
 
 Removed entries (no real pages):
   Products: Batch Execution, GitHub Integration, Desktop App, Agent Store

@@ -17,7 +17,7 @@ apps/landing/components/integrations-section.tsx:51:              OpenLinear con
 3. integrations.tsx  -> REWRITTEN by this task. Headline: "Connect your repo. Pick your model. Ship." Body: GitHub OAuth + OpenAI/Anthropic/local LLMs via OpenCode SDK. Orbit icons replaced (Drive/X/N -> GPT/C/OC).
 4. hero.tsx:35       -> "AI-powered project management that writes the code". Already at target via prior commit.
 5. docs/page.tsx:888 -> Tauri sidecar architecture (no Docker-in-prod claim). Container-per-User subsection (1117) also rewritten to Per-User Isolation (worktrees + ephemeral ports).
-6. docs/page.tsx:173 -> Prereqs updated to Node 22+ / pnpm 9+ / Docker for local Postgres only. URL kept as kaizen403/openlinear (current working repo; T41 brand commit handles long-term).
+6. docs/page.tsx:173 -> Prereqs updated to Node 22+ / pnpm 9+ / Docker for local Postgres only. URL kept as previous-owner/openlinear (current working repo; T41 brand commit handles long-term).
 7. grep verify       -> 0 matches across .tsx/.ts/.md.
 
 === BUILD ===

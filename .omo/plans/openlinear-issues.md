@@ -216,7 +216,7 @@ Currently UI shows generic color indicators instead of people:
 
 ### Screenshot References
 - Image 1: Project list showing "accent-ai" with a purple dot — should show user's avatar instead
-- Image 2: Sidebar showing "kaizen403's Team" with a "K" badge — should show team owner's avatar instead
+- Image 2: Sidebar showing "Example Team" with a "K" badge — should show team owner's avatar instead
 
 ### Requirements
 
@@ -448,7 +448,7 @@ Small — single component modification, using existing data and existing UI com
 
 ## Issue 12: Remove Duplicate "Add Task" Button at Bottom of Kanban Columns ⏳ NOT STARTED
 
-**GitHub Issue:** https://github.com/kaizen403/openlinear/issues/2
+**GitHub Issue:** upstream issue #2
 
 ### Summary
 Each Kanban column currently shows **two** "Add task" buttons:
@@ -506,7 +506,7 @@ Tiny — single prop removal, ~1-2 lines changed.
 
 ## Issue 13: Remove Blue Accent Focus Outline/Border from Input Elements ⏳ NOT STARTED
 
-**GitHub Issue:** https://github.com/kaizen403/openlinear/issues/3
+**GitHub Issue:** upstream issue #3
 
 ### Summary
 All interactive elements (inputs, textareas, selects, buttons, etc.) show a bright blue focus outline when focused. The user wants to remove this blue border entirely — it appears on every input box, text area, and interactive element across the app.
@@ -679,7 +679,7 @@ Tiny — add a single `useState` boolean and update the conditional render (~3-5
 
 ## Issue 16: Sidebar Should Default to Open (Expanded) on App Launch ✅ COMPLETED
 
-**GitHub Issue:** https://github.com/kaizen403/openlinear/issues/4
+**GitHub Issue:** upstream issue #4
 
 ### Summary
 Currently, the sidebar in the desktop app appears to default to a closed/collapsed state when OpenLinear is opened. The user expects the sidebar to always be open by default when the app launches, and only be closed if the user explicitly toggles it off.
@@ -702,7 +702,7 @@ Currently, the sidebar in the desktop app appears to default to a closed/collaps
 
 ## Issue 17: Add "+" Button and "Add More Projects" Hint to Project Selector
 
-**GitHub Issue:** https://github.com/kaizen403/openlinear/issues/5
+**GitHub Issue:** upstream issue #5
 
 ### Summary
 The "Select a project" screen currently only shows existing projects with no visible way to add more. Users need a clear CTA to create or connect additional projects.

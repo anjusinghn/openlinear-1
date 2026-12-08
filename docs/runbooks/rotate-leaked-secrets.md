@@ -16,7 +16,7 @@ published.
 | Prod Neon (`ep-wild-feather-…`, `ep-muddy-butterfly-…`) | **Blocked.** Git-history password already rejected. Need Azure Container App `DATABASE_URL` (or Neon console) to confirm PAT revocation and rotate JWT / enc key. |
 | GitHub OAuth | **Removed.** Leaked dev secret now 404s (app gone). Leaked prod secret 401s (dead). `/api/auth/github` returns `GITHUB_OAUTH_DISABLED`. Do not put new secrets in Azure until replacement apps exist. |
 | `JWT_SECRET` in `.env.example` | **Done.** Placeholder removed so clones cannot copy a published value. |
-| Secret scanning + push protection | **On** for `kaizen403/openlinear`. |
+| Secret scanning + push protection | **On** for `previous-owner/openlinear`. |
 | History purge (`git filter-repo`) | **Not done** (force-push; coordinate clones). Rotation is the real fix. |
 
 ## 1. What is exposed, and where

@@ -16,7 +16,7 @@
 > - Inline task creation in board columns + multi-select bulk actions
 > - Complete OpenLinear visual identity: SVG logomark, full favicon set, Tauri icon set, OG/Twitter cards, unified palette across desktop+landing, font cleanup
 > - Landing page copy purged of placeholder/template content (Zep/Mem0, fake "1.2k", broken footer links, false integrations)
-> - Personal handle `kaizen403` → `openlinear` org migration across 14 sites
+> - Personal handle `previous-owner` → `openlinear` org migration across 14 sites
 > - Domain unified to `openlinear.tech` (5 `.dev` references fixed)
 > - Reduced-motion support, focus-visible restored, App Router error boundaries (loading.tsx/error.tsx/not-found.tsx)
 > - Pino request logging, Helmet, rate limiting, global error middleware, graceful shutdown
@@ -40,7 +40,7 @@
 - **Test Strategy**: No formal test infrastructure exists — rely on agent-executed QA via Playwright (UI), curl (API), tmux (CLI). Each task includes happy + failure scenarios.
 
 ### Research Summary (6 parallel explore agents, ~250 findings)
-- **Branding (bg_3f8a29fa)**: 95% rebrand-complete; remaining: 14 `kaizen403` refs, 5 `.dev` vs `.tech` inconsistencies, no SVG logo, no proper favicon/Tauri icon set, fonts unused (Geist, Caveat), placeholder landing copy
+- **Branding (bg_3f8a29fa)**: 95% rebrand-complete; remaining: 14 `previous-owner` refs, 5 `.dev` vs `.tech` inconsistencies, no SVG logo, no proper favicon/Tauri icon set, fonts unused (Geist, Caveat), placeholder landing copy
 - **Design system (bg_d5d360c0)**: shadcn-based with nice `linear.*` palette + runtime accent themability; missing primitives (AlertDialog, cmdk, DropdownMenu, Tabs, Tooltip, Avatar, Skeleton, Sheet); raw hex literals duplicate tokens in 10+ files
 - **Missing features (bg_f5780c3f)**: Cmd+K, search, comments+@mentions, markdown, assignee/creator, cost tracking, theme switcher, AlertDialog, hotkeys, inline create+bulk
 - **UI bugs (bg_2530bdf1)**: 66 across 22 files — header search wired to nothing; project name renders literal "OpenLinear"; focus outline removed globally; ZERO prefers-reduced-motion; module cache leaks across users; silent error handling everywhere
@@ -90,7 +90,7 @@ Push OpenLinear from a half-finished prototype with critical security holes and 
 - `focus-visible` shows visible 2px accent ring on all form fields
 - SVG logomark + wordmark + complete favicon set + Tauri icon set
 - Domain unified to `openlinear.tech` (zero `.dev` references in landing copy)
-- `kaizen403` handle replaced everywhere user-visible
+- `previous-owner` handle replaced everywhere user-visible
 - Landing copy: zero references to Zep/Mem0; zero fake stats; footer links resolve; integrations claims match reality
 - App Router error boundaries: `loading.tsx`, `error.tsx`, `not-found.tsx` at root + per-section
 - `prisma.$transaction` callbacks pass under sustained load (>10 concurrent task creates)
@@ -194,7 +194,7 @@ Wave 5 (Rebrand + landing polish — depends on T2, T5):
 ├── T38. Remove raw hex literals: replace bg-[#1a1a1a] etc with linear-* tokens; extract status colors to lib/design-tokens.ts [quick]
 ├── T39. Landing copy purge: remove Zep/Mem0 references, fake "X 1.2k" stat, false integration claims; rewrite hero/performance/integrations sections truthfully [writing]
 ├── T40. Landing footer + nav: wire all href="#" to real pages or remove; unify domain to openlinear.tech [quick]
-├── T41. kaizen403 → openlinear org rename: 14 sites (README, AUR, CLI postinstall, CI/CD docs, landing components, contact page, package.json) + npm pkg @kaizen403/openlinear-cli → @openlinear/cli [quick]
+├── T41. previous-owner → openlinear org rename: 14 sites (README, AUR, CLI postinstall, CI/CD docs, landing components, contact page, package.json) + npm pkg @previous-owner/openlinear-cli → @openlinear/cli [quick]
 └── T42. Seed user kaz → demo + remove personal traces from packages/db/prisma/seed.ts [quick]
 
 Wave 6 (Polish + boundaries — depends on T1-T5):
@@ -1974,9 +1974,9 @@ Max Concurrent: 9 tasks (Wave 4)
 
 ---
 
-- [x] 41. **kaizen403 → openlinear org rename across 14 sites**
+- [x] 41. **previous-owner → openlinear org rename across 14 sites**
 
-  **What to do**: Replace `kaizen403/openlinear` → `openlinear/openlinear` (or `<chosen-org>/openlinear` — confirm with user via `[DECISION NEEDED]` if ambiguous; default to `openlinear/openlinear`) in: `README.md:60,126,127,128,130`, `docs/CICD.md:116,128`, `packaging/aur/openlinear-bin/PKGBUILD:6,10,13`, `packages/openlinear-cli/scripts/postinstall.js:17`, `packages/openlinear-cli/package.json:2,8` (rename `@kaizen403/openlinear-cli` → `@openlinear/cli`), `packages/openlinear/publish-github.sh:23,33,51`, `apps/landing/components/{vision-section,final-cta-section,header,hero}.tsx`, `apps/landing/app/contact/page.tsx:63,64,241,244`, `apps/landing/app/docs/page.tsx:173`.
+  **What to do**: Replace `previous-owner/openlinear` → `openlinear/openlinear` (or `<chosen-org>/openlinear` — confirm with user via `[DECISION NEEDED]` if ambiguous; default to `openlinear/openlinear`) in: `README.md:60,126,127,128,130`, `docs/CICD.md:116,128`, `packaging/aur/openlinear-bin/PKGBUILD:6,10,13`, `packages/openlinear-cli/scripts/postinstall.js:17`, `packages/openlinear-cli/package.json:2,8` (rename `@previous-owner/openlinear-cli` → `@openlinear/cli`), `packages/openlinear/publish-github.sh:23,33,51`, `apps/landing/components/{vision-section,final-cta-section,header,hero}.tsx`, `apps/landing/app/contact/page.tsx:63,64,241,244`, `apps/landing/app/docs/page.tsx:173`.
 
   **Must NOT**: Don't change git history; don't break the actual GitHub remote until org migration is real.
 
@@ -1988,18 +1988,18 @@ Max Concurrent: 9 tasks (Wave 4)
 
   **References**: 14 sites listed.
 
-  **Acceptance**: [ ] `grep -rn 'kaizen403' .` returns 0 matches outside `.git/`.
+  **Acceptance**: [ ] `grep -rn 'previous-owner' .` returns 0 matches outside `.git/`.
 
   **QA**:
   ```
   Scenario: No personal handle
     Tool: Bash
-    Steps: `grep -rin "kaizen403" --exclude-dir=.git --exclude-dir=node_modules .`
+    Steps: `grep -rin "previous-owner" --exclude-dir=.git --exclude-dir=node_modules .`
     Expected: 0 matches
     Evidence: .sisyphus/evidence/task-41-handle.txt
   ```
 
-  **Commit**: `chore(brand): kaizen403 → openlinear org migration across all references`
+  **Commit**: `chore(brand): previous-owner → openlinear org migration across all references`
 
 ---
 
@@ -2261,8 +2261,8 @@ grep -rn "localStorage.getItem('token')" apps/desktop-ui/components/board/  # Ex
 # 7. Logo is SVG
 file apps/desktop-ui/public/logo.svg  # Expected: SVG file
 
-# 8. No kaizen403 in landing
-grep -rn 'kaizen403' apps/landing/  # Expected: 0 matches
+# 8. No previous-owner in landing
+grep -rn 'previous-owner' apps/landing/  # Expected: 0 matches
 
 # 9. No openlinear.dev in landing
 grep -rn 'openlinear\.dev' apps/landing/  # Expected: 0 matches

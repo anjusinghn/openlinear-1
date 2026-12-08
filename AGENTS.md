@@ -15,7 +15,7 @@ AI-powered project management that writes code. Users manage tasks on a kanban b
 ## Monorepo Layout
 
 ```
-/home/kaizen/openlinear          ← repo root
+~/openlinear          ← repo root
 ├── apps/
 │   ├── api/                     ← Express 5.2.1 REST API, port 3001
 │   ├── desktop-ui/              ← Next.js 16 web/desktop UI, port 3000
@@ -188,9 +188,9 @@ Key files:
 | MCP Worker | `https://mcp.openlinear.tech` | ✅ Live (Cloudflare Worker) |
 | API + Web UI | `https://openlinear.tech` | ✅ Done |
 | Database | Neon (Postgres, `ap-southeast-1`) | ✅ Live |
-| Docs | `https://mintlify.com` (kaizen403/docs) | ✅ Pushed |
+| Docs | Mintlify documentation repository | ✅ Pushed |
 
-**CF Worker account:** `rishivhavle21@gmail.com`, account `37fe66534312238914af0ff34d128ac3`
+**Cloudflare Workers account ID:** `37fe66534312238914af0ff34d128ac3`
 
 **Production Neon DB:**
 ```

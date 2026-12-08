@@ -7,7 +7,7 @@
 - **Plan execution**: High Accuracy Review path chosen → plan audited and APPROVED
 
 ## [BOOTSTRAP] Defaults applied (override if user objects)
-- GitHub org migration: `kaizen403/openlinear` → `openlinear/openlinear` (npm `@kaizen403/openlinear-cli` → `@openlinear/cli`) — flagged in T41
+- GitHub org migration: `previous-owner/openlinear` → `openlinear/openlinear` (npm `@previous-owner/openlinear-cli` → `@openlinear/cli`) — flagged in T41
 - Brand accent: KEEP existing blue `#1d4ed8` as canonical OpenLinear (T37)
 - Domain: unify on `openlinear.tech` (T40 fixes 5 `.dev` refs)
 - Theme switcher: Dark + System only — light theme deferred (T29)

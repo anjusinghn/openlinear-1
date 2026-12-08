@@ -60,11 +60,11 @@ describe("onboarding-utils", () => {
 
   describe("deriveProjectNameFromUrl", () => {
     it("extracts repo name from GitHub HTTPS URL", () => {
-      expect(deriveProjectNameFromUrl("https://github.com/kaizen403/openlinear")).toBe("openlinear")
+      expect(deriveProjectNameFromUrl("https://github.com/example-owner/openlinear")).toBe("openlinear")
     })
 
     it("extracts repo name from SSH URL", () => {
-      expect(deriveProjectNameFromUrl("git@github.com:kaizen403/openlinear.git")).toBe("openlinear")
+      expect(deriveProjectNameFromUrl("git@github.com:example-owner/openlinear.git")).toBe("openlinear")
     })
 
     it("returns empty for invalid URLs", () => {
@@ -84,11 +84,11 @@ describe("onboarding-utils", () => {
 
   describe("getOwnerLogin", () => {
     it("returns owner.login when available", () => {
-      expect(getOwnerLogin({ owner: { login: "kaizen" }, full_name: "kaizen/openlinear" })).toBe("kaizen")
+      expect(getOwnerLogin({ owner: { login: "example-owner" }, full_name: "example-owner/openlinear" })).toBe("example-owner")
     })
 
     it("parses full_name as fallback", () => {
-      expect(getOwnerLogin({ full_name: "kaizen/openlinear" })).toBe("kaizen")
+      expect(getOwnerLogin({ full_name: "example-owner/openlinear" })).toBe("example-owner")
     })
 
     it("returns github for empty full_name", () => {

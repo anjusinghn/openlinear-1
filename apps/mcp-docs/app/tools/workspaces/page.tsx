@@ -25,8 +25,8 @@ export default function WorkspacesPage() {
   "workspaces": [
     {
       "id": "workspace-aeb35ae41ef68718e82d59f45ad0c447",
-      "name": "kaizen403's Workspace",
-      "slug": "kaizen403s-workspace",
+      "name": "Example Workspace",
+      "slug": "example-workspace",
       "plan": "free",
       "memberCount": 1,
       "projectCount": 0

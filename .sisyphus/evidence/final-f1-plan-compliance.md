@@ -33,7 +33,7 @@ Implementation is materially complete (all 48 tasks committed, all named deliver
 | 11 | `focus-visible` 2px accent ring | commit `22da6de`; evidence `task-21-css-diff.txt` | ✅ |
 | 12 | SVG logomark + wordmark + favicon + Tauri icon set | `apps/desktop-ui/public/brand/{logomark,wordmark}.svg` exist; commits `f374471`, `117d517`; evidence `task-5-tauri-icons.txt`, `task-5-logomark-sizes.png`, `task-34-logo-svg.txt`, `task-35-tauri-icons.txt` | ✅ |
 | 13 | Domain unified to `openlinear.tech` | `grep -rn 'openlinear\.dev' apps/landing/` → 0 matches; commit `2310987` | ✅ |
-| 14 | `kaizen403` handle replaced everywhere user-visible | `grep -rin "kaizen403"` → only in `.sisyphus/plans/` and `.sisyphus/notepads/` (plan history, not user-visible); zero user-visible refs; commit `5b6f39b`; evidence `task-41-handle.txt` | ✅ |
+| 14 | `previous-owner` handle replaced everywhere user-visible | `grep -rin "previous-owner"` → only in `.sisyphus/plans/` and `.sisyphus/notepads/` (plan history, not user-visible); zero user-visible refs; commit `5b6f39b`; evidence `task-41-handle.txt` | ✅ |
 | 15 | Landing copy: zero Zep/Mem0, zero fake stats, footer links resolve | grep for `zep\|mem0\|google drive\|onedrive` in `apps/landing/` → 0 matches; commits `810710a`, `2310987`; evidence `task-39-copy.txt`, `task-40-footer.txt` | ✅ |
 | 16 | App Router error boundaries (loading.tsx/error.tsx/not-found.tsx) | All 3 files exist at `apps/desktop-ui/app/`; commit `4495952`; evidence `task-43-boundaries.txt` | ✅ |
 | 17 | Final container builds/runs smoke test | API typecheck PASS; sidecar typecheck PASS; **desktop-ui typecheck FAIL** (see REJECT-3) | ❌ |
